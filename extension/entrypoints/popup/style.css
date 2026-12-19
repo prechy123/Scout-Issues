@@ -1,0 +1,71 @@
+body {
+  width: 340px;
+}
+.pop {
+  padding: 14px 16px 18px;
+}
+.pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--si-text);
+}
+.pop-head-actions {
+  display: flex;
+  gap: 2px;
+}
+.pop-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+}
+.pop-body h2 {
+  font-size: 28px;
+  word-break: break-word;
+}
+.pop-loading {
+  display: grid;
+  place-items: center;
+  height: 140px;
+}
+.pop-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--si-vermilion);
+  animation: lp 1.3s infinite;
+}
+@keyframes lp {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--si-vermilion) 18%, transparent);
+  }
+}
+.pop-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.pop-stat .big {
+  font-size: 64px;
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: var(--si-vermilion);
+}
+.small {
+  font-size: 13px;
+  margin: 0;
+}
+.pop-error {
+  color: var(--si-vermilion);
+  font-weight: 600;
+  font-size: 13px;
+}

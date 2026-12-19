@@ -1,0 +1,19 @@
+{
+  "name": "scoutissues-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Circle it. Say it. Ship it. — website review feedback as an AI-ready zip.",
+  "license": "MIT",
+  "repository": "github:prechy123/scoutissues",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev": "pnpm --filter extension dev",
+    "dev:firefox": "pnpm --filter extension dev:firefox",
+    "build": "pnpm --filter extension build && pnpm --filter extension build:firefox",
+    "zip": "pnpm --filter extension zip && pnpm --filter extension zip:firefox",
+    "test": "pnpm --filter extension test",
+    "typecheck": "pnpm -r typecheck",
+    "site:dev": "pnpm --filter site dev",
+    "site:build": "pnpm --filter site build"
+  }
+}

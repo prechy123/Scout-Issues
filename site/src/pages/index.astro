@@ -1,0 +1,260 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@scoutissues/brand/tokens.css';
+import '../styles/site.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const repo = 'https://github.com/prechy123/scoutissues';
+const releases = `${repo}/releases/latest`;
+// Store links go live after the first store submission; until then they point at GitHub Releases.
+const chromeUrl = releases;
+const firefoxUrl = releases;
+
+const tree = [
+  { path: 'README.md', note: 'What this is and how to read it', preview: '# acme.com review\n\n| Site | acme.com |\n| Reviewer | Ada (Design) |\n| Environment | Chrome 146 on macOS 15 |\n| Issues | 3 (2 change, 1 bug) |' },
+  { path: 'PROMPT.md', note: 'Paste into Claude Code / Cursor', preview: 'You are fixing website feedback captured with\nScoutIssues…\n\n1. Read issues.json\n2. For each issue, in priority order:\n   look at assets.annotated, find elements[0].selector,\n   apply what `description` asks for…' },
+  { path: 'issues.json', note: 'Machine-readable, versioned schema', preview: '{\n  "number": 1,\n  "type": "change",\n  "priority": "high",\n  "description": "Make Sign in full width",\n  "elements": [{ "selector": "#signin", "text": "Sign in" }],\n  "page": { "url": "https://acme.com/login", "viewport": {…} },\n  "assets": { "annotated": "issues/001-…/annotated.png" }\n}' },
+  { path: 'issues.md', note: 'Human-readable issue list', preview: '## #1 · Make Sign in full width\n**Type:** Change · **Priority:** High\n> Make the Sign in button full width.\n- Selector: `#signin`\n```html\n<button id="signin">Sign in</button>\n```' },
+  { path: 'report.html', note: 'Open in a browser for a visual overview', preview: '<!-- A self-contained visual report:\n     every issue with screenshots, close-ups,\n     voice notes and clips. -->' },
+  { path: 'session.json', note: 'Pages visited + full click trail', preview: '{\n  "reviewer": "Ada (Design)",\n  "pages": ["/login", "/dashboard"],\n  "trail": [\n    { "type": "click", "text": "Sign in" },\n    { "type": "nav", "url": "/dashboard" }\n  ]\n}' },
+  { path: 'logs/console.json', note: 'Errors & warnings during review', preview: '[{ "level": "uncaught",\n   "message": "TypeError: user is undefined (app.js:41)" }]' },
+  { path: 'logs/network.json', note: 'Failed requests (no bodies)', preview: '[{ "method": "POST", "url": "https://acme.com/api/login?token=…",\n   "status": 500, "durationMs": 182 }]' },
+  { path: 'issues/001-change-sign-in/', note: 'Per-issue media', preview: 'full.jpg        the whole screen\nannotated.png   with circles & notes\ncrop.png        close-up of the marked area\nvoice.webm      voice note (if any)\nclip.webm       recording of the flow (if any)\nframes/         one still per step' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScoutIssues: circle it, say it, ship it.</title>
+    <meta name="description" content="A free, open-source browser extension for website reviews. Circle issues, explain them by voice or text, record flows, and export one AI-ready zip." />
+    <meta property="og:title" content="ScoutIssues: circle it, say it, ship it." />
+    <meta property="og:description" content="Website feedback your developer (or their AI) can act on. Free & open source for Chrome and Firefox." />
+    <meta property="og:image" content={`${base}icon-128.png`} />
+    <meta name="theme-color" content="#E63926" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="nav wrap">
+      <a class="brand" href={base}>
+        <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 7.5C19.5 4.8 7 9.6 6.6 22.4 6.2 34 16.4 42.2 27.3 41c10.3-1.1 16.4-9.6 14.3-18.6C40 15.6 33.8 10.8 25 10.3" fill="none" stroke="#E63926" stroke-width="4.5" stroke-linecap="round"></path><circle cx="24" cy="25" r="5.5" fill="currentColor"></circle></svg>
+        <span>Scout<b>Issues</b></span>
+      </a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#zip">The zip</a>
+        <a href="#privacy">Privacy</a>
+        <a href={repo} target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+      <a class="btn btn-dark btn-sm" href="#install">Install free</a>
+    </header>
+
+    <main>
+      <!-- ================================================================ HERO -->
+      <section class="hero wrap">
+        <p class="eyebrow">Open source · Chrome + Firefox · No account</p>
+        <h1 class="headline">
+          <span class="line"><span class="circled">Circle<svg class="pen" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M206 14C130-2 22 10 10 58c-11 44 70 58 150 54 80-4 140-22 130-60C282 20 220 8 150 12" /></svg></span> it<span class="dot">.</span></span>
+          <span class="line">Say it<span class="dot">.</span></span>
+          <span class="line">Ship it<span class="dot">.</span></span>
+        </h1>
+        <div class="hero-row">
+          <p class="lead">
+            Your designers review any website, circle what's wrong and <em>say</em> what they want. You get one tidy zip with
+            screenshots, clips, voice notes, DOM selectors and console errors. Hand it straight to your AI.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary btn-lg" href={chromeUrl}>Add to Chrome</a>
+            <a class="btn btn-lg" href={firefoxUrl}>Add to Firefox</a>
+          </div>
+        </div>
+
+        <!-- product mock -->
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><span>acme.com/login</span></div>
+          <div class="mock-page">
+            <div class="mock-card">
+              <div class="mock-h"></div>
+              <div class="mock-in"></div>
+              <div class="mock-in"></div>
+              <div class="mock-btn">Sign in
+                <svg class="mock-circle" viewBox="0 0 200 90" preserveAspectRatio="none"><path d="M140 10C90-2 12 6 6 44c-6 36 54 44 104 42 52-2 92-16 84-44C188 16 150 6 100 8" /></svg>
+              </div>
+            </div>
+            <div class="mock-composer">
+              <div class="mc-head">Issue <b>#1</b></div>
+              <div class="mc-chips"><span class="on">Change</span><span>Bug</span><span>Add</span></div>
+              <div class="mc-text">“Make this full-width and use our red.”<span class="caret"></span></div>
+              <div class="mc-voice"><span class="mic"></span><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="mc-save">Save issue</div>
+            </div>
+            <div class="mock-dock">
+              <span class="d-logo"></span><span class="d-btn on"></span><span class="d-btn"></span><span class="d-btn"></span><span class="d-sep"></span><span class="d-btn badge"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          {[0, 1].map(() => (
+            <span>No account ✦ No server ✦ Works on any website ✦ Voice → text ✦ Screen clips ✦ DOM selectors ✦ Console + network errors ✦ MIT licensed ✦&nbsp;</span>
+          ))}
+        </div>
+      </div>
+
+      <!-- ================================================================ HOW -->
+      <section id="how" class="wrap section">
+        <h2 class="h2">How it works<span class="dot">.</span></h2>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3>Start a review</h3>
+            <p>Open any site, yours or someone else's, and click the ScoutIssues icon. A dock appears on the right edge.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Circle & explain</h3>
+            <p>Circle, box or pick any element. Type, or just <b>talk</b>. Record a clip when a flow like login breaks.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Finish & send</h3>
+            <p>Review the list, delete what you don't need, name the zip. It's downloaded and kept in your Library to share.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ================================================================ FEATURES -->
+      <section class="wrap section">
+        <div class="features">
+          <article>
+            <div class="f-ico"><svg viewBox="0 0 24 24"><path d="M14.5 4.5c-5-1.2-10.4 1.4-10.5 6.4-.1 4.7 4.3 8.2 9 7.7 4.6-.5 7.9-4 7-8.2-.6-2.9-3.5-5-7.4-5.3" /></svg></div>
+            <h3>Circle, box, arrow, note</h3>
+            <p>Freeze the page and mark it up with a red pen. Or click-to-pick any element, devtools-style.</p>
+          </article>
+          <article>
+            <div class="f-ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg></div>
+            <h3>Talk instead of typing</h3>
+            <p>Voice notes turn into text as you speak. Edit the transcript and your text becomes the one source of truth.</p>
+          </article>
+          <article>
+            <div class="f-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" /></svg></div>
+            <h3>Clips with timestamps</h3>
+            <p>Record the tab while you click through a flow. Every click and page change is stamped, with a still frame for each step.</p>
+          </article>
+          <article>
+            <div class="f-ico mono">&lt;/&gt;</div>
+            <h3>Everything a dev needs</h3>
+            <p>Selector, XPath, styles, HTML snippet, URL, viewport, browser, OS, console errors, failed requests, click trail.</p>
+          </article>
+          <article>
+            <div class="f-ico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg></div>
+            <h3>Private by default</h3>
+            <p>Text fields are blurred in captures and typed values are never recorded. No servers, no analytics, nothing leaves your machine.</p>
+          </article>
+          <article>
+            <div class="f-ico"><svg viewBox="0 0 24 24"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H10l2 2.5h6.5A1.5 1.5 0 0 1 20 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-11Z" /></svg></div>
+            <h3>A Library of reviews</h3>
+            <p>Every review is saved in the extension. Re-download, rename, share or delete any time.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================ ZIP -->
+      <section id="zip" class="wrap section">
+        <h2 class="h2">What's inside the zip<span class="dot">.</span></h2>
+        <p class="sub">Built for AI agents first, and still readable by humans. Click a file.</p>
+        <div class="zip">
+          <ul class="tree" role="tablist">
+            {tree.map((f, i) => (
+              <li>
+                <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-i={i}>
+                  <span class="mono">{f.path}</span>
+                  <small>{f.note}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <pre class="preview" id="preview">{tree[0]!.preview}</pre>
+        </div>
+        <script is:inline define:vars={{ previews: tree.map((t) => t.preview) }}>
+          const tabs = document.querySelectorAll('.tree button');
+          const pre = document.getElementById('preview');
+          tabs.forEach((b) =>
+            b.addEventListener('click', () => {
+              tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+              b.setAttribute('aria-selected', 'true');
+              pre.textContent = previews[Number(b.dataset.i)];
+              pre.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 250, easing: 'ease-out' });
+            }),
+          );
+        </script>
+      </section>
+
+      <!-- ================================================================ AI -->
+      <section class="ai">
+        <div class="wrap ai-grid">
+          <div>
+            <h2 class="h2 light">From designer to diff in one prompt<span class="dot">.</span></h2>
+            <p class="sub light">
+              Unzip it in your project and point your coding agent at it. <span class="mono">PROMPT.md</span> tells it how to read every issue,
+              find the code, and make the change, in priority order.
+            </p>
+          </div>
+          <div class="term">
+            <div class="term-bar"><i></i><i></i><i></i></div>
+            <pre><span class="p">$</span> unzip acme-login-review.zip
+<span class="p">$</span> claude "Fix everything in ./acme-login-review, follow PROMPT.md"
+
+<span class="ok">✓</span> #1 Sign in button full width       <span class="dim">LoginForm.tsx</span>
+<span class="ok">✓</span> #2 Greet the user by first name   <span class="dim">Header.tsx</span>
+<span class="ok">✓</span> #3 Login spins forever (500)      <span class="dim">api/login.ts</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ PRIVACY -->
+      <section id="privacy" class="wrap section privacy">
+        <h2 class="h2">100% local<span class="dot">.</span></h2>
+        <div class="priv-grid">
+          <p><b>No backend.</b> ScoutIssues has no server and no account. Reviews live in your browser until you export them.</p>
+          <p><b>No typed values.</b> Inputs are blurred in screenshots and recordings. The click trail never stores what you typed.</p>
+          <p><b>No tokens.</b> Network logs keep only failed requests, and query values are stripped.</p>
+          <p><b>Open source.</b> MIT licensed. Read every line on <a href={repo}>GitHub</a>.</p>
+        </div>
+      </section>
+
+      <!-- ================================================================ INSTALL -->
+      <section id="install" class="wrap section install">
+        <h2 class="h2">Install<span class="dot">.</span></h2>
+        <div class="install-grid">
+          <a class="store" href={chromeUrl}>
+            <b>Chrome, Edge, Brave, Arc</b>
+            <span>Add to Chrome →</span>
+          </a>
+          <a class="store" href={firefoxUrl}>
+            <b>Firefox 140+</b>
+            <span>Add to Firefox →</span>
+          </a>
+          <div class="store manual">
+            <b>Manual / developer install</b>
+            <ol>
+              <li>Download the latest zip from <a href={releases}>Releases</a></li>
+              <li>Chrome: <span class="mono">chrome://extensions</span> → Developer mode → Load unpacked</li>
+              <li>Firefox: <span class="mono">about:debugging</span> → This Firefox → Load Temporary Add-on</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot wrap">
+      <span>ScoutIssues. Made for designers who'd rather circle than type.</span>
+      <span><a href={repo}>GitHub</a> · <a href={`${repo}/blob/main/PRIVACY.md`}>Privacy</a> · MIT</span>
+    </footer>
+  </body>
+</html>

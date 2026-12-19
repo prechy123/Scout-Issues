@@ -1,0 +1,328 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@scoutissues/brand/tokens.css';
+
+/* Extension pages: popup, onboarding, review, library, recorder */
+:root {
+  --si-font: 'Inter Variable', 'Inter', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --si-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--si-bg);
+  color: var(--si-text);
+  font: 450 15px/1.5 var(--si-font);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 0;
+  font-weight: 800;
+}
+
+.si-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--si-text);
+}
+.si-wordmark b {
+  color: var(--si-vermilion);
+  font-weight: 800;
+}
+
+.dot {
+  color: var(--si-vermilion);
+}
+
+.muted {
+  color: var(--si-text-2);
+}
+
+.mono,
+code {
+  font-family: var(--si-mono);
+  font-size: 0.86em;
+}
+
+.dom {
+  color: var(--si-cerulean);
+  font-family: var(--si-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--si-radius-pill);
+  border: 2px solid var(--si-border-strong);
+  background: transparent;
+  color: var(--si-text);
+  font: 650 14px/1 var(--si-font);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    transform 0.18s var(--si-ease),
+    background 0.15s,
+    box-shadow 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--si-border-strong);
+}
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn-primary {
+  background: var(--si-vermilion);
+  border-color: var(--si-vermilion);
+  color: #fff;
+}
+.btn-primary:hover {
+  box-shadow: 0 3px 0 var(--si-carbon);
+}
+.btn-dark {
+  background: var(--si-text);
+  border-color: var(--si-text);
+  color: var(--si-bg);
+}
+.btn-ghost {
+  border-color: transparent;
+}
+.btn-ghost:hover {
+  background: var(--si-surface-2);
+  box-shadow: none;
+}
+.btn-lg {
+  height: 52px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-width: 1.5px;
+}
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+.btn-danger:hover {
+  color: var(--si-vermilion);
+  border-color: var(--si-vermilion);
+}
+
+/* ---------- inputs ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field > span {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--si-text-2);
+}
+.input,
+.textarea {
+  width: 100%;
+  border: 2px solid var(--si-border);
+  background: var(--si-surface);
+  color: var(--si-text);
+  border-radius: 12px;
+  font: 500 15px/1.4 var(--si-font);
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+.input:focus,
+.textarea:focus {
+  border-color: var(--si-vermilion);
+}
+
+/* ---------- chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  appearance: none;
+  border: 1.5px solid var(--si-border);
+  background: transparent;
+  color: var(--si-text);
+  border-radius: var(--si-radius-pill);
+  padding: 5px 12px;
+  font: 650 13px/1 var(--si-font);
+  cursor: pointer;
+  transition: all 0.15s var(--si-ease);
+}
+.chip:hover {
+  border-color: var(--si-border-strong);
+}
+.chip[aria-pressed='true'] {
+  background: var(--si-text);
+  border-color: var(--si-text);
+  color: var(--si-bg);
+}
+.chip.static {
+  cursor: default;
+}
+.chip.t-bug[aria-pressed='true'],
+.chip.p-critical[aria-pressed='true'] {
+  background: var(--si-vermilion);
+  border-color: var(--si-vermilion);
+  color: #fff;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--si-radius-pill);
+  padding: 2px 9px;
+  font: 700 11px/1.6 var(--si-font);
+  letter-spacing: 0.02em;
+  border: 1.5px solid currentColor;
+}
+.tag.t-bug,
+.tag.p-critical,
+.tag.p-high {
+  color: var(--si-vermilion);
+}
+
+/* ---------- surfaces ---------- */
+.card {
+  background: var(--si-surface);
+  border: 1.5px solid var(--si-border);
+  border-radius: var(--si-radius-l);
+}
+.rule {
+  height: 3px;
+  background: var(--si-text);
+  border: 0;
+  margin: 0;
+}
+.empty {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--si-text-2);
+}
+
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+.toggle input {
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 99px;
+  background: var(--si-surface-2);
+  border: 1.5px solid var(--si-border);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 2px;
+}
+.toggle input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--si-text);
+  transition: transform 0.25s var(--si-ease);
+}
+.toggle input:checked {
+  background: var(--si-vermilion);
+  border-color: var(--si-vermilion);
+}
+.toggle input:checked::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* hand-drawn red underline */
+.marker {
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--si-vermilion) 35%, transparent) 62%, color-mix(in srgb, var(--si-vermilion) 35%, transparent) 88%, transparent 88%);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  background: var(--si-text);
+  color: var(--si-bg);
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 600;
+  box-shadow: var(--si-shadow);
+  animation: toast-in 0.35s var(--si-ease);
+  z-index: 50;
+}
+@keyframes toast-in {
+  from {
+    transform: translate(-50%, 20px);
+    opacity: 0;
+  }
+}

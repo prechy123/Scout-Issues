@@ -1,0 +1,57 @@
+/*
+ * ScoutIssues brand tokens
+ * Swiss Vermilion  #E63926 — primary + red-pen annotation stroke
+ * Carbon Black     #141413 — toolbar framing + typography
+ * Raw Cream        #F7F5F0 — warm, glare-free light background
+ * Cerulean Pin     #0284C7 — reserved strictly for video timestamp markers + DOM tags
+ */
+:root,
+:host {
+  --si-vermilion: #e63926;
+  --si-vermilion-600: #c92d1c;
+  --si-vermilion-100: #fbe0dc;
+  --si-carbon: #141413;
+  --si-carbon-800: #1f1f1d;
+  --si-carbon-700: #2b2b28;
+  --si-cream: #f7f5f0;
+  --si-cream-200: #ece8de;
+  --si-cerulean: #0284c7;
+
+  --si-font: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --si-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --si-radius-s: 8px;
+  --si-radius-m: 14px;
+  --si-radius-l: 22px;
+  --si-radius-pill: 999px;
+
+  --si-ease: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --si-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* light theme (Raw Cream) */
+  --si-bg: var(--si-cream);
+  --si-surface: #ffffff;
+  --si-surface-2: var(--si-cream-200);
+  --si-glass: rgba(247, 245, 240, 0.86);
+  --si-border: rgba(20, 20, 19, 0.12);
+  --si-border-strong: rgba(20, 20, 19, 0.9);
+  --si-text: var(--si-carbon);
+  --si-text-2: rgba(20, 20, 19, 0.62);
+  --si-shadow: 0 1px 0 rgba(20, 20, 19, 0.9), 0 14px 40px -12px rgba(20, 20, 19, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  :host {
+    /* dark glass */
+    --si-bg: var(--si-carbon);
+    --si-surface: var(--si-carbon-800);
+    --si-surface-2: var(--si-carbon-700);
+    --si-glass: rgba(20, 20, 19, 0.78);
+    --si-border: rgba(247, 245, 240, 0.12);
+    --si-border-strong: rgba(247, 245, 240, 0.85);
+    --si-text: var(--si-cream);
+    --si-text-2: rgba(247, 245, 240, 0.6);
+    --si-shadow: 0 0 0 1px rgba(247, 245, 240, 0.06), 0 18px 50px -12px rgba(0, 0, 0, 0.7);
+  }
+}

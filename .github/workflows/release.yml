@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Sync version from tag
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          cd extension && npm pkg set version="$V"
+      - run: pnpm --filter extension test
+      - run: pnpm --filter extension zip
+      - run: pnpm --filter extension zip:firefox
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: extension/.output/*.zip
+          generate_release_notes: true
