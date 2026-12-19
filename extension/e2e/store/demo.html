@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lumen: Analytics for small teams</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 16px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #10213a; background: #f6f8fc; }
+      nav { display: flex; align-items: center; gap: 28px; padding: 20px 64px; background: #fff; border-bottom: 1px solid #e6ebf3; }
+      .logo { font-weight: 800; font-size: 22px; margin-right: auto; display: flex; gap: 8px; align-items: center; }
+      .logo i { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, #5b7cfa, #9b6bff); display: inline-block; }
+      nav a { color: #4a5a75; text-decoration: none; font-weight: 500; }
+      .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; background: #5b7cfa; color: #fff; font-weight: 600; text-decoration: none; border: 0; font-size: 15px; }
+      .btn.ghost { background: #fff; color: #10213a; border: 1px solid #d5ddeb; }
+      header { padding: 64px 64px 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+      h1 { font-size: 52px; line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.03em; }
+      header p { font-size: 19px; color: #4a5a75; margin: 0 0 28px; max-width: 480px; }
+      .chart { background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 20px 50px -20px rgba(16, 33, 58, 0.25); }
+      .bars { display: flex; align-items: flex-end; gap: 12px; height: 180px; margin-top: 18px; }
+      .bars i { flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(#9b6bff, #5b7cfa); }
+      .kpis { display: flex; gap: 14px; }
+      .kpi { flex: 1; background: #f3f6fd; border-radius: 12px; padding: 12px; }
+      .kpi b { display: block; font-size: 22px; }
+      .kpi small { color: #6a7a95; }
+      section { padding: 10px 64px 60px; }
+      .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .plan { background: #fff; border-radius: 16px; padding: 22px; border: 1px solid #e6ebf3; }
+      .plan h3 { margin: 0 0 6px; }
+      .plan .price { font-size: 34px; font-weight: 800; }
+      .plan .price small { font-size: 14px; color: #6a7a95; font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <span class="logo"><i></i>Lumen</span>
+      <a href="#">Product</a><a href="#">Pricing</a><a href="#">Customers</a><a href="#">Docs</a>
+      <a class="btn" id="cta" href="#">Start free trial</a>
+    </nav>
+    <header>
+      <div>
+        <h1>Analytics your whole team actually understands</h1>
+        <p>Dashboards in minutes, not sprints. Connect your data and get answers in plain English.</p>
+        <a class="btn" id="hero-cta" href="#">Get started</a> <a class="btn ghost" href="#">Book a demo</a>
+      </div>
+      <div class="chart">
+        <div class="kpis">
+          <div class="kpi"><b>12.4k</b><small>Visitors</small></div>
+          <div class="kpi"><b>3.2%</b><small>Conversion</small></div>
+          <div class="kpi"><b>$48k</b><small>Revenue</small></div>
+        </div>
+        <div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:92%"></i><i style="height:76%"></i></div>
+      </div>
+    </header>
+    <section>
+      <div class="plans">
+        <div class="plan"><h3>Starter</h3><div class="price">$0 <small>/mo</small></div><p>For side projects.</p></div>
+        <div class="plan" id="pro"><h3>Pro</h3><div class="price">$39 <small>/mo</small></div><p>For growing teams.</p></div>
+        <div class="plan"><h3>Business</h3><div class="price">$129 <small>/mo</small></div><p>Advanced permissions.</p></div>
+      </div>
+    </section>
+  </body>
+</html>

@@ -8,6 +8,19 @@ export default defineConfig({
   zip: {
     artifactTemplate: 'scoutissues-{{version}}-{{browser}}.zip',
     sourcesTemplate: 'scoutissues-{{version}}-sources.zip',
+    // Firefox reviewers rebuild from source: ship the whole pnpm workspace (minus the website)
+    sourcesRoot: '..',
+    excludeSources: [
+      'site/**',
+      'ScoutIssues-chrome/**',
+      'store/**',
+      '.github/**',
+      '**/.output/**',
+      '**/.wxt/**',
+      '**/test-results/**',
+      '**/playwright-report/**',
+      '**/node_modules/**',
+    ],
   },
   vite: () => ({
     plugins: [preact()],

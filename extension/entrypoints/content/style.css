@@ -521,7 +521,8 @@ button:hover > .si-tip-down {
   display: flex;
   flex-direction: column;
   border-radius: 24px;
-  background: var(--si-glass);
+  /* panels hold a lot of text: keep them nearly opaque so busy pages don't bleed through */
+  background: color-mix(in srgb, var(--si-bg) 98%, transparent);
   backdrop-filter: blur(22px) saturate(1.5);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   border: 1.5px solid var(--si-border);
