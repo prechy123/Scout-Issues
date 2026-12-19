@@ -19,7 +19,7 @@ export default defineConfig({
       short_name: 'ScoutIssues',
       description:
         'Circle it. Say it. Ship it. Review any website, mark issues, explain by voice or text, and export an AI-ready zip.',
-      homepage_url: 'https://github.com/prechy123/scoutissues',
+      homepage_url: 'https://github.com/prechy123/Scout-Issues',
       permissions: [
         'storage',
         'unlimitedStorage',

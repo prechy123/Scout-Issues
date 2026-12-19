@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Circle it. Say it. Ship it. — website review feedback as an AI-ready zip.",
   "license": "MIT",
-  "repository": "github:prechy123/scoutissues",
+  "repository": "github:prechy123/Scout-Issues",
   "packageManager": "pnpm@10.15.0",
   "scripts": {
     "dev": "pnpm --filter extension dev",

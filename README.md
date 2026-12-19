@@ -7,8 +7,8 @@
 Website review feedback your developer, or their AI, can act on immediately.</p>
 
 <p align="center">
-  <a href="https://prechy123.github.io/scoutissues/">Website</a> ·
-  <a href="https://github.com/prechy123/scoutissues/releases/latest">Download</a> ·
+  <a href="https://prechy123.github.io/Scout-Issues/">Website</a> ·
+  <a href="https://github.com/prechy123/Scout-Issues/releases/latest">Download</a> ·
   <a href="#the-zip">The zip format</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
@@ -68,7 +68,7 @@ claude "Fix everything in ./acme-login-review, follow PROMPT.md"
 
 | | |
 |---|---|
-| **Chrome / Edge / Brave / Arc** | Download `scoutissues-*-chrome.zip` from [Releases](https://github.com/prechy123/scoutissues/releases/latest), unzip it, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked**. |
+| **Chrome / Edge / Brave / Arc** | Download `scoutissues-*-chrome.zip` from [Releases](https://github.com/prechy123/Scout-Issues/releases/latest), unzip it, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked**. |
 | **Firefox 140+** | Download `scoutissues-*-firefox.zip`, open `about:debugging#/runtime/this-firefox`, then **Load Temporary Add-on…** and pick the zip. |
 
 Store listings are coming.

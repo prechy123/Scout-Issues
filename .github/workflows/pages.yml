@@ -28,8 +28,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter site build
         env:
-          ASTRO_SITE: https://prechy123.github.io
-          ASTRO_BASE: /scoutissues
+          # project pages live at https://<owner>.github.io/<repo-name>/ (path is case-sensitive)
+          ASTRO_SITE: https://${{ github.repository_owner }}.github.io
+          ASTRO_BASE: /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist

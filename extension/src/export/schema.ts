@@ -1,7 +1,7 @@
 /** JSON Schema for issues.json (draft 2020-12). Kept intentionally permissive for forward compatibility. */
 export const issuesSchema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
-  $id: 'https://prechy123.github.io/scoutissues/schema/issues.v1.json',
+  $id: 'https://prechy123.github.io/Scout-Issues/schema/issues.v1.json',
   title: 'ScoutIssues export',
   type: 'object',
   required: ['schemaVersion', 'generator', 'session', 'issues'],

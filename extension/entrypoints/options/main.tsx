@@ -169,7 +169,7 @@ function App() {
 
       <footer class="opt-foot muted">
         ScoutIssues {browser.runtime.getManifest().version} · Open source (MIT) ·{' '}
-        <a href="https://github.com/prechy123/scoutissues" target="_blank" rel="noreferrer">
+        <a href="https://github.com/prechy123/Scout-Issues" target="_blank" rel="noreferrer">
           GitHub
         </a>{' '}
         · Everything stays on your device.

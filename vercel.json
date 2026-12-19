@@ -3,5 +3,5 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm --filter site build",
   "outputDirectory": "site/dist",
-  "framework": "astro"
+  "framework": null
 }

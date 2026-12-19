@@ -34,4 +34,4 @@ Only when **you** export a zip and send it to someone.
 | `downloads` | Save the exported zip |
 | `storage`, `unlimitedStorage` | Keep your reviews (screenshots and clips can be large) |
 
-Questions: open an issue at https://github.com/prechy123/scoutissues/issues
+Questions: open an issue at https://github.com/prechy123/Scout-Issues/issues
