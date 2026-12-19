@@ -5,6 +5,10 @@ import preact from '@preact/preset-vite';
 export default defineConfig({
   manifestVersion: 3,
   srcDir: '.',
+  zip: {
+    artifactTemplate: 'scoutissues-{{version}}-{{browser}}.zip',
+    sourcesTemplate: 'scoutissues-{{version}}-sources.zip',
+  },
   vite: () => ({
     plugins: [preact()],
   }),
