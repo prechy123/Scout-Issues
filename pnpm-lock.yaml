@@ -58,6 +58,12 @@ importers:
 
   site:
     dependencies:
+      '@fontsource-variable/archivo':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/geist':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/inter':
         specifier: ^5.3.2
         version: 5.3.2
@@ -358,6 +364,12 @@ packages:
 
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
+
+  '@fontsource-variable/archivo@5.3.1':
+    resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
+
+  '@fontsource-variable/geist@5.3.1':
+    resolution: {integrity: sha512-s87HOQJ5W0CjbcUleorSPFCZHs/P8i/a3Pl/OWU6U0LAKJAY01HuwVe2JRshu0agZCQnuf8SYDZDp0RuBWN38w==}
 
   '@fontsource-variable/inter@5.3.2':
     resolution: {integrity: sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==}
@@ -2635,6 +2647,10 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
+
+  '@fontsource-variable/archivo@5.3.1': {}
+
+  '@fontsource-variable/geist@5.3.1': {}
 
   '@fontsource-variable/inter@5.3.2': {}
 

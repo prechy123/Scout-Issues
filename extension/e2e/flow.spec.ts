@@ -92,17 +92,37 @@ test('review → circle + pick issues → finish → export zip', async () => {
   await dock.getByRole('button', { name: 'Circle an issue' }).click();
   await expect(page.locator('.si-annotator')).toBeVisible();
   await drawCircle(page, btn!.x + btn!.width / 2, btn!.y + btn!.height / 2, btn!.width / 2 + 30, btn!.height / 2 + 20);
+  // an arrow and a note far away must not widen the target (regression from the live Chrome test)
+  await page.keyboard.press('a');
+  await page.mouse.move(btn!.x + 520, btn!.y + 160);
+  await page.mouse.down();
+  await page.mouse.move(btn!.x + btn!.width + 40, btn!.y + btn!.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await page.keyboard.press('t');
+  await page.mouse.click(btn!.x + 520, btn!.y + 180);
+  await page.keyboard.type('Make this bigger');
+  await page.keyboard.press('Enter');
   await page.locator('.si-toolbar').getByRole('button', { name: /Describe/ }).click();
 
   const composer = page.locator('.si-composer');
   await expect(composer).toBeVisible();
-  await expect(composer.locator('.si-dom')).toContainText(/signin|sign-in|button/);
+  await expect(composer.locator('.si-dom')).toContainText(/signin|sign-in/);
   await composer.getByRole('button', { name: 'Change' }).click();
   await composer.getByRole('button', { name: 'High' }).click();
   await composer.locator('textarea').fill('Make the Sign in button full width and use our brand red.');
   await composer.getByRole('button', { name: /Save issue/ }).click();
   await expect(page.locator('.si-toast')).toContainText('Issue #1 saved');
   await expect(dock.locator('.si-badge')).toHaveText('1');
+  // the digit must be visually centered in the badge
+  const off = await dock.locator('.si-badge').evaluate((b) => {
+    const r = b.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(b);
+    const t = range.getBoundingClientRect();
+    return { dx: Math.abs(r.x + r.width / 2 - (t.x + t.width / 2)), dy: Math.abs(r.y + r.height / 2 - (t.y + t.height / 2)) };
+  });
+  expect(off.dx).toBeLessThan(1.5);
+  expect(off.dy).toBeLessThan(1.5);
 
   // ---- issue 2: pick the title element, add an arrow
   await dock.getByRole('button', { name: 'Pick an element' }).click();
@@ -114,6 +134,9 @@ test('review → circle + pick issues → finish → export zip', async () => {
     await page.mouse.move(title!.x + 22, title!.y + title!.height / 2);
     await expect(page.locator('.si-hl-tag')).toContainText('h1#title', { timeout: 300 });
   }).toPass({ timeout: 5000 });
+  const hl = await page.locator('.si-hl').boundingBox();
+  expect(Math.abs(hl!.x - title!.x)).toBeLessThan(2);
+  expect(Math.abs(hl!.width - title!.width)).toBeLessThan(2);
   await page.mouse.click(title!.x + 20, title!.y + title!.height / 2);
   await expect(page.locator('.si-annotator')).toBeVisible();
   await page.keyboard.press('a'); // arrow tool

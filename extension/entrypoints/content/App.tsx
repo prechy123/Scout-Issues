@@ -4,7 +4,7 @@ import type { ElementInfo, IssueDraft, PageInfo, Rect, Shape } from '@/src/core/
 import { collectEnv, collectPage } from '@/src/capture/env';
 import { describeElement, elementsInRect } from '@/src/capture/element-info';
 import { composite, crop, thumbnail } from '@/src/capture/image';
-import { canvasTextMeasure, padRect, shapesBBox } from '@/src/annotate/geometry';
+import { canvasTextMeasure, padRect, shapesBBox, targetRect } from '@/src/annotate/geometry';
 import { bus, useBusEvent, useTabState } from './bus';
 import { captureScreen, toJpeg } from './capture';
 import { Dock } from './Dock';
@@ -82,7 +82,9 @@ export function App() {
     const isOurs = (el: Element) => el === bus.host || Boolean(bus.host?.contains(el));
     let targets: Element[] = [];
     if (ctx.picked) targets = [ctx.picked];
-    if (bbox) for (const el of elementsInRect(bbox, isOurs)) if (!targets.includes(el) && targets.length < 4) targets.push(el);
+    // find elements from what was circled/boxed/pointed at — notes and arrow tails don't widen the target
+    const target = targetRect(shapes, measure);
+    if (target) for (const el of elementsInRect(target, isOurs)) if (!targets.includes(el) && targets.length < 4) targets.push(el);
     const elements = targets.map(describeElement);
     let annotated: string | undefined;
     let cropped: string | undefined;

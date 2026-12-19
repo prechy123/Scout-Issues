@@ -86,8 +86,9 @@ export function Picker({ onPick, onCancel }: { onPick(el: Element): void; onCanc
       </div>
       {rect && target && (
         <>
-          <div class="si-hl" style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }} />
-          <div class="si-hl-tag" style={{ left: Math.max(4, rect.left), top: tagBelow ? rect.bottom + 6 : rect.top - 28 }}>
+          {/* Preact 11 no longer appends `px` to numbers — always pass units */}
+          <div class="si-hl" style={{ left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` }} />
+          <div class="si-hl-tag" style={{ left: `${Math.max(4, rect.left)}px`, top: `${tagBelow ? rect.bottom + 6 : rect.top - 28}px` }}>
             {label(target)} <span>{Math.round(rect.width)}×{Math.round(rect.height)}</span>
           </div>
         </>

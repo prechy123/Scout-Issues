@@ -132,16 +132,21 @@
 }
 .si-badge {
   position: absolute;
-  top: 3px;
-  right: 2px;
-  min-width: 18px;
-  height: 18px;
+  top: 2px;
+  right: 1px;
+  box-sizing: border-box;
+  min-width: 20px;
+  height: 20px;
   padding: 0 5px;
   border-radius: 99px;
   background: var(--si-vermilion);
   color: #fff;
-  font: 800 10.5px/18px var(--si-font);
-  text-align: center;
+  /* flex-center the digit: line-height centering breaks with border-box + border */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 11px/1 var(--si-font);
+  font-variant-numeric: tabular-nums;
   border: 2px solid var(--si-bg);
   animation: si-pop 0.35s var(--si-ease);
 }
@@ -355,7 +360,11 @@ button:hover > .si-tip-down {
 /* =================================================================== FREEZE / ANNOTATOR */
 .si-freeze {
   position: fixed;
-  inset: 0;
+  /* captureVisibleTab includes classic scrollbars; 100vw does too, so the frozen frame lines up with the page */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: var(--z);
   background-size: 100% 100%;
   background-repeat: no-repeat;

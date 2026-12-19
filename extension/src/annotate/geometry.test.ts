@@ -25,3 +25,22 @@ describe('geometry', () => {
     expect(isLoop([[0, 0], [10, 10], [20, 20], [30, 30], [40, 40], [50, 50], [60, 60], [70, 70]])).toBe(false);
   });
 });
+
+import { targetRect } from './geometry';
+describe('targetRect', () => {
+  it('ignores notes and arrows when something is boxed or circled', () => {
+    const r = targetRect([
+      { kind: 'rect', x: 100, y: 100, w: 50, h: 20 },
+      { kind: 'arrow', x1: 400, y1: 300, x2: 160, y2: 115 },
+      { kind: 'text', x: 400, y: 300, text: 'Make this bigger' },
+    ]);
+    expect(r).toEqual({ x: 100, y: 100, width: 50, height: 20 });
+  });
+  it('uses the arrow tip when only an arrow is drawn', () => {
+    expect(targetRect([{ kind: 'arrow', x1: 0, y1: 0, x2: 200, y2: 100 }])).toEqual({ x: 188, y: 88, width: 24, height: 24 });
+  });
+  it('falls back to all shapes (e.g. text only)', () => {
+    expect(targetRect([{ kind: 'text', x: 10, y: 50, text: 'hi' }])).not.toBeNull();
+    expect(targetRect([])).toBeNull();
+  });
+});

@@ -247,9 +247,21 @@ export default defineBackground(() => {
   }
 
   // ---------------------------------------------------------------- events
+  // tabs.onUpdated and the content script's SPA watcher can both report the same navigation
+  const lastNav = new Map<number, { url: string; t: number }>();
+  function dedupeNav(tabId: number, trail?: TrailEntry[]) {
+    return trail?.filter((e) => {
+      if (e.type !== 'nav') return true;
+      const prev = lastNav.get(tabId);
+      lastNav.set(tabId, { url: e.url, t: e.t });
+      return !(prev && prev.url === e.url && Math.abs(e.t - prev.t) < 3000);
+    });
+  }
+
   async function pushEvents(tabId: number | undefined, req: BgRequests['events:push']['req']) {
     const rt = await getRuntime();
     if (!rt.activeSessionId || tabId === undefined || !rt.tabs.includes(tabId)) return;
+    req = { ...req, trail: dedupeNav(tabId, req.trail) };
     const sessionId = rt.activeSessionId;
     const records: EventRecord[] = [
       ...(req.console ?? []).map((data) => ({ sessionId, kind: 'console' as const, t: data.t, data })),
@@ -266,10 +278,18 @@ export default defineBackground(() => {
   let lastFrameAt = 0;
   let frameTimer: ReturnType<typeof setTimeout> | null = null;
 
+  function prettyPath(url: string) {
+    try {
+      return decodeURIComponent(new URL(url).pathname);
+    } catch {
+      return url;
+    }
+  }
+
   function markerLabel(t: TrailEntry) {
     switch (t.type) {
       case 'nav':
-        return `Navigated to ${new URL(t.url).pathname}`;
+        return `Navigated to ${prettyPath(t.url)}`;
       case 'click':
         return `Clicked ${t.text ? `“${t.text.slice(0, 40)}”` : t.selector ?? 'element'}`;
       case 'submit':

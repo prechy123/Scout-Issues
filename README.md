@@ -115,7 +115,7 @@ extension/            WXT + Preact + TypeScript
   src/annotate        drawing geometry
   src/voice           voice recorder + the transcript rule
   src/export          zip builder, README/PROMPT/report templates, JSON schema
-site/                 Astro landing page (GitHub Pages + Vercel)
+site/                 Astro landing page (GitHub Pages)
 packages/brand/       shared design tokens
 ```
 

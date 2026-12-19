@@ -54,7 +54,15 @@ export function Drawer({ count, onClose, notify }: { count: number; onClose(): v
               </div>
               <p>{i.description || <i class="si-muted">Voice note</i>}</p>
               <a class="si-item-path" href={i.url} title={i.url}>
-                {i.path.length > 36 ? i.path.slice(0, 35) + '…' : i.path} {location.href !== i.url && <IconExternal size={11} />}
+                {(() => {
+                  let p = i.path;
+                  try {
+                    p = decodeURIComponent(p);
+                  } catch {
+                    /* keep raw */
+                  }
+                  return p.length > 36 ? p.slice(0, 35) + '…' : p;
+                })()} {location.href !== i.url && <IconExternal size={11} />}
               </a>
             </div>
             {confirm === i.id ? (

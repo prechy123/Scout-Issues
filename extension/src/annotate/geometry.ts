@@ -48,6 +48,18 @@ export function shapesBBox(shapes: Shape[], measure?: (t: string) => number): Re
   return unionRect(shapes.map((s) => shapeBBox(s, measure)));
 }
 
+/**
+ * The area that identifies *what* the reviewer pointed at (used to find DOM elements).
+ * Circles/boxes win; otherwise arrow tips; text notes never count. Falls back to everything.
+ */
+export function targetRect(shapes: Shape[], measure?: (t: string) => number): Rect | null {
+  const enclosing = shapes.filter((s) => s.kind === 'rect' || s.kind === 'pen');
+  if (enclosing.length) return unionRect(enclosing.map((s) => shapeBBox(s, measure)));
+  const tips = shapes.flatMap((s) => (s.kind === 'arrow' ? [{ x: s.x2 - 12, y: s.y2 - 12, width: 24, height: 24 }] : []));
+  if (tips.length) return unionRect(tips);
+  return shapesBBox(shapes, measure);
+}
+
 /** Pad a rect and clamp it to the viewport. */
 export function padRect(r: Rect, pad: number, bounds: { width: number; height: number }): Rect {
   const x = Math.max(0, r.x - pad);

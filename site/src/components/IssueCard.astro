@@ -1,0 +1,284 @@
+---
+/** A "polaroid" of a captured issue: a tiny UI fragment, a red-pen mark, and a caption. */
+interface Props {
+  n: number;
+  type: 'Add' | 'Change' | 'Remove' | 'Bug';
+  title: string;
+  kind: 'button' | 'nav' | 'price' | 'headline' | 'form' | 'image';
+  tilt?: number;
+  class?: string;
+}
+const { n, type, title, kind, tilt = 0, class: cls = '' } = Astro.props;
+---
+
+<figure class={`polaroid ${cls}`} style={`--tilt:${tilt}deg`}>
+  <div class={`shot shot-${kind}`}>
+    {kind === 'button' && (
+      <>
+        <div class="f-lines"><i style="width:70%"></i><i style="width:45%"></i></div>
+        <div class="f-btn">Get started</div>
+        <svg class="ring" viewBox="0 0 200 90" preserveAspectRatio="none"><path d="M140 10C90-2 12 6 6 44c-6 36 54 44 104 42 52-2 92-16 84-44C188 16 150 6 100 8" /></svg>
+      </>
+    )}
+    {kind === 'nav' && (
+      <>
+        <div class="f-nav"><b></b><span>About</span><span class="hit">Pricing</span><span>Blog</span></div>
+        <div class="f-hero"></div>
+        <span class="box" style="left:47%;top:13%;width:27%;height:20%"></span>
+      </>
+    )}
+    {kind === 'price' && (
+      <>
+        <div class="f-price"><small>Pro</small><strong>$29</strong><em>/mo</em><div class="f-lines"><i></i><i style="width:60%"></i></div></div>
+        <svg class="arrow" viewBox="0 0 100 60"><path d="M95 55 30 18" /><path d="M42 12 28 17l8 12" /></svg>
+      </>
+    )}
+    {kind === 'headline' && (
+      <>
+        <div class="f-head">Supercharge your<br />synergy today</div>
+        <span class="note">Too long?</span>
+      </>
+    )}
+    {kind === 'form' && (
+      <>
+        <div class="f-field"><span>Email</span><div class="in err"></div><small>Something went wrong</small></div>
+        <svg class="ring" viewBox="0 0 200 90" preserveAspectRatio="none" style="top:38%;height:52%"><path d="M150 12C96-2 10 8 6 46c-4 34 60 42 106 40 50-2 88-18 82-44C188 18 152 8 100 10" /></svg>
+      </>
+    )}
+    {kind === 'image' && (
+      <>
+        <div class="f-img"><span></span></div>
+        <span class="box" style="left:22%;top:18%;width:56%;height:62%"></span>
+        <span class="note" style="right:6%;top:auto;bottom:8%">Blurry logo</span>
+      </>
+    )}
+  </div>
+  <figcaption>
+    <span class="num">#{n}</span>
+    <span class={`chip ${type === 'Bug' ? 'hot' : ''}`}>{type}</span>
+    <span class="cap">{title}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .polaroid {
+    margin: 0;
+    width: 240px;
+    padding: 10px 10px 14px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.06),
+      0 24px 50px -18px rgba(0, 0, 0, 0.55);
+    transform: rotate(var(--tilt));
+    transition: transform 0.4s var(--si-ease);
+    color: #141413;
+    flex: none;
+  }
+  .polaroid:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.03);
+  }
+  .shot {
+    position: relative;
+    height: 160px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #f1efe9;
+    display: grid;
+    place-items: center;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 2px 0;
+    font: 600 12.5px/1.2 var(--font-body);
+  }
+  .num {
+    font: 900 15px var(--font-display);
+    font-stretch: 112%;
+    color: var(--si-vermilion);
+  }
+  .chip {
+    border: 1.5px solid #141413;
+    border-radius: 99px;
+    padding: 1px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .chip.hot {
+    background: var(--si-vermilion);
+    border-color: var(--si-vermilion);
+    color: #fff;
+  }
+  .cap {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgba(20, 20, 19, 0.7);
+  }
+  /* marks */
+  .ring {
+    position: absolute;
+    left: 14%;
+    top: 46%;
+    width: 72%;
+    height: 40%;
+    overflow: visible;
+  }
+  .ring path,
+  .arrow path {
+    fill: none;
+    stroke: var(--si-vermilion);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .arrow {
+    position: absolute;
+    right: 6%;
+    bottom: 8%;
+    width: 44%;
+  }
+  .box {
+    position: absolute;
+    border: 3px solid var(--si-vermilion);
+    border-radius: 6px;
+  }
+  .note {
+    position: absolute;
+    right: 10%;
+    top: 12%;
+    background: var(--si-vermilion);
+    color: #fff;
+    font: 700 12px var(--font-body);
+    padding: 4px 9px;
+    border-radius: 99px;
+  }
+  /* fragments */
+  .f-lines {
+    position: absolute;
+    left: 14%;
+    top: 16%;
+    width: 72%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .f-lines i {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: #d9d5cb;
+  }
+  .f-btn {
+    position: absolute;
+    top: 54%;
+    padding: 8px 18px;
+    border-radius: 8px;
+    background: #2f5be0;
+    color: #fff;
+    font: 700 13px var(--font-body);
+  }
+  .f-nav {
+    position: absolute;
+    top: 14%;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font: 600 11px var(--font-body);
+  }
+  .f-nav b {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #141413;
+    margin-right: auto;
+  }
+  .f-hero {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 45%;
+    bottom: 12%;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ffd9a8, #ffb27a);
+  }
+  .f-price {
+    position: absolute;
+    left: 12%;
+    top: 12%;
+    width: 52%;
+    padding: 10px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.3);
+    font-family: var(--font-body);
+  }
+  .f-price small {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #888;
+  }
+  .f-price strong {
+    font-size: 26px;
+    font-weight: 800;
+  }
+  .f-price em {
+    font-style: normal;
+    font-size: 11px;
+    color: #888;
+  }
+  .f-price .f-lines {
+    position: static;
+    width: 100%;
+    margin-top: 6px;
+  }
+  .f-head {
+    font: 800 20px/1.05 var(--font-body);
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-decoration: underline wavy var(--si-vermilion) 2px;
+    text-underline-offset: 6px;
+  }
+  .f-field {
+    width: 76%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font: 600 11px var(--font-body);
+  }
+  .f-field .in {
+    height: 30px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1.5px solid #d9d5cb;
+    filter: blur(1.2px);
+  }
+  .f-field .in.err {
+    border-color: #d33;
+  }
+  .f-field small {
+    color: #d33;
+    font-size: 10px;
+  }
+  .f-img {
+    width: 70%;
+    height: 72%;
+    border-radius: 8px;
+    background: linear-gradient(160deg, #c8d7ff, #8fa6f0);
+    display: grid;
+    place-items: center;
+  }
+  .f-img span {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #fff;
+    filter: blur(3px);
+  }
+</style>

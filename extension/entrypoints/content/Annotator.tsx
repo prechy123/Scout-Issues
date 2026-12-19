@@ -164,7 +164,7 @@ export function Annotator({ frame, initialShapes, hint, onDone, onCancel }: Prop
             el?.focus();
           }}
           class="si-text-input"
-          style={{ left: textAt.x, top: textAt.y - 15 }}
+          style={{ left: `${textAt.x}px`, top: `${textAt.y - 15}px` }}
           value={text}
           placeholder="Type a note…"
           onInput={(e) => setText(e.currentTarget.value)}
