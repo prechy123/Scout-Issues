@@ -1,8 +1,8 @@
 import { browser } from 'wxt/browser';
-import { getBlob, getSession, listEvents, listIssues, updateSession } from '../core/db';
-import type { ConsoleEntry, NetworkEntry, TrailEntry } from '../core/types';
+import { getBlob, getSession, listIssues, updateSession } from '../core/db';
 import { slugify } from '../core/util';
 import { buildExportFiles, zipFiles } from './build';
+import { jpegInfo, type PdfImage } from './pdf';
 
 export function safeZipName(name: string) {
   return slugify(name.replace(/\.zip$/i, ''), 80) || 'scoutissues-review';
@@ -12,13 +12,11 @@ export function safeZipName(name: string) {
 export async function buildSessionZip(sessionId: string, zipName: string) {
   const session = await getSession(sessionId);
   if (!session) throw new Error('Review not found');
-  const [issues, events] = await Promise.all([listIssues(sessionId), listEvents(sessionId)]);
+  const issues = await listIssues(sessionId);
   const { files, doc } = await buildExportFiles({
     session,
     issues,
-    console: events.filter((e) => e.kind === 'console').map((e) => e.data as ConsoleEntry),
-    network: events.filter((e) => e.kind === 'network').map((e) => e.data as NetworkEntry),
-    trail: events.filter((e) => e.kind === 'trail').map((e) => e.data as TrailEntry),
+    pdfImage,
     generatorVersion: browser.runtime.getManifest().version,
     getBlob: async (id) => {
       const b = await getBlob(id);
@@ -28,6 +26,28 @@ export async function buildSessionZip(sessionId: string, zipName: string) {
   const root = safeZipName(zipName);
   const bytes = zipFiles(files, root);
   return { blob: new Blob([bytes as BlobPart], { type: 'application/zip' }), filename: `${root}.zip`, doc };
+}
+
+/** Downscale + convert an image to JPEG for human.pdf (needs OffscreenCanvas). */
+async function pdfImage(bytes: Uint8Array, mime: string, maxWidth: number): Promise<PdfImage | undefined> {
+  const bmp = await createImageBitmap(new Blob([bytes as BlobPart], { type: mime }));
+  try {
+    const k = Math.min(1, maxWidth / bmp.width);
+    if (k === 1 && /jpe?g/i.test(mime)) {
+      const info = jpegInfo(bytes);
+      if (info) return { bytes, ...info };
+    }
+    const c = new OffscreenCanvas(Math.max(1, Math.round(bmp.width * k)), Math.max(1, Math.round(bmp.height * k)));
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    const out = new Uint8Array(await (await c.convertToBlob({ type: 'image/jpeg', quality: 0.85 })).arrayBuffer());
+    return { bytes: out, width: c.width, height: c.height, components: 3 };
+  } finally {
+    bmp.close();
+  }
 }
 
 /** Build + save to Downloads + mark as saved in the Library. */

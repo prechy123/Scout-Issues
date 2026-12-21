@@ -6,9 +6,9 @@ Everything here is ready to paste into the Chrome Web Store and Firefox Add-ons 
 
 | What | File |
 |---|---|
-| Chrome package | `scoutissues-0.1.1-chrome.zip` (GitHub Release v0.1.1, or `extension/.output/`) |
-| Firefox package | `scoutissues-0.1.1-firefox.zip` |
-| Firefox source code | `scoutissues-0.1.1-sources.zip` |
+| Chrome package | `scoutissues-0.1.2-chrome.zip` (GitHub Release v0.1.2, or `extension/.output/`) |
+| Firefox package | `scoutissues-0.1.2-firefox.zip` |
+| Firefox source code | `scoutissues-0.1.2-sources.zip` |
 | Store icon (128×128) | `store/icon-128.png` |
 | Screenshots (1280×800) | `store/screenshots/1-…png` to `6-…png` (Chrome allows max 5: skip #4) |
 | Small promo tile (440×280) | `store/promo-small-440x280.png` |
@@ -41,10 +41,10 @@ HOW IT WORKS
 5. Press Finish: review the list, delete what you don't need, name the zip. It's downloaded and kept in your Library.
 
 WHAT'S IN THE ZIP
-• README.md and a ready-to-paste PROMPT.md for Claude Code, Cursor or any coding agent
-• issues.json (versioned schema) and issues.md: every issue, machine- and human-readable
-• report.html: a visual overview you can open in any browser
-• Per issue: the full screen, an annotated copy, a close-up crop, the voice note and the clip with still frames
+• human.pdf: every issue on its own page with the screenshot, ready to read or forward
+• PROMPT.md: a ready-to-paste prompt for Claude Code, Cursor or any coding agent
+• issues.json: every issue with all technical details
+• Per issue: the marked-up screenshot, a close-up, the voice note and the clip with still frames
 • The exact element (CSS selector, XPath, text, styles, sanitized HTML), URL, viewport, browser, OS
 • Console errors, failed network requests and the clicks that led to each issue
 

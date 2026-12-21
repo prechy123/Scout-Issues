@@ -197,7 +197,7 @@ test('real site: circle, pick, voice note, clip, export', async () => {
   expect(zip[root + doc.issues[0].assets.voice]!.length).toBeGreaterThan(1000);
   expect(doc.issues[1]).toMatchObject({ type: 'remove', descriptionSource: 'typed' });
   // clicks on our own UI never end up in the trail / clip markers
-  expect(strFromU8(zip[root + 'session.json']!)).not.toContain('scoutissues-ui');
+  expect(strFromU8(zip[root + 'issues.json']!)).not.toContain('scoutissues-ui');
   if (clipOk) {
     expect(doc.issues[2].assets.clip).toMatch(/clip\.webm$/);
     expect(zip[root + doc.issues[2].assets.clip]!.length).toBeGreaterThan(5000);

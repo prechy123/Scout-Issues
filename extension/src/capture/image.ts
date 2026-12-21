@@ -25,7 +25,7 @@ export async function composite(frame: string, shapes: Shape[], viewportWidth: n
   const { c, ctx } = canvas(img.naturalWidth, img.naturalHeight);
   ctx.drawImage(img, 0, 0);
   for (const s of shapes) drawShape(ctx, s, scale);
-  return c.toDataURL('image/png');
+  return c.toDataURL('image/jpeg', 0.9);
 }
 
 /** Crop a CSS-px rect from a (possibly annotated) screenshot. */

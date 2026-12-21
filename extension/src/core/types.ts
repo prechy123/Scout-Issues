@@ -1,6 +1,6 @@
 /** Shared data model for ScoutIssues. Exported zips follow `issues.schema.json` (schemaVersion 1). */
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export type IssueType = 'add' | 'change' | 'remove' | 'bug';
 export type Priority = 'low' | 'medium' | 'high' | 'critical';

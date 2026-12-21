@@ -223,9 +223,12 @@ test('review → circle + pick issues → finish → export zip', async () => {
   const zip = unzipSync(new Uint8Array(readFileSync(file!)));
   const names = Object.keys(zip);
   const root = 'acme-login-review/';
-  for (const f of ['README.md', 'PROMPT.md', 'issues.md', 'issues.json', 'report.html', 'session.json', 'logs/console.json', 'logs/network.json', 'schema/issues.schema.json']) {
-    expect(names, f).toContain(root + f);
-  }
+  // slim bundle: people get human.pdf, AI gets PROMPT.md + issues.json, plus per-issue media
+  expect(names.filter((n) => !n.startsWith(root + 'issues/')).sort()).toEqual([root + 'PROMPT.md', root + 'human.pdf', root + 'issues.json']);
+  const pdf = strFromU8(zip[root + 'human.pdf']!, true);
+  expect(pdf.startsWith('%PDF-')).toBe(true);
+  expect(Number(pdf.match(/\/Type \/Pages .*\/Count (\d+)/)?.[1])).toBeGreaterThanOrEqual(3); // cover + a page per issue
+  expect(pdf.match(/\/Subtype \/Image/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
   const doc = JSON.parse(strFromU8(zip[root + 'issues.json']!));
   expect(doc.session).toMatchObject({ reviewer: 'Ada (Design)', site: '127.0.0.1', issueCount: 2 });
   expect(doc.issues).toHaveLength(2);
@@ -234,7 +237,8 @@ test('review → circle + pick issues → finish → export zip', async () => {
   expect(i1).toMatchObject({ number: 1, type: 'change', priority: 'high', descriptionSource: 'typed' });
   expect(i1.description).toContain('full width');
   expect(i1.elements.some((e: { selector: string; text: string }) => /signin|sign-in/.test(e.selector) || e.text === 'Sign in')).toBe(true);
-  for (const k of ['full', 'annotated', 'crop']) expect(names).toContain(root + i1.assets[k]);
+  for (const k of ['screenshot', 'crop']) expect(names).toContain(root + i1.assets[k]);
+  expect(i1.assets.screenshot).toMatch(/screenshot\.jpg$/);
   expect(i1.env.browser.name).toMatch(/Chrom/);
   expect(i1.page.path).toBe('/');
 
@@ -242,8 +246,8 @@ test('review → circle + pick issues → finish → export zip', async () => {
   expect(i2.elements[0].selector).toContain('title');
 
   // signals captured before issue 1
-  const consoleLog = strFromU8(zip[root + 'logs/console.json']!);
-  const networkLog = strFromU8(zip[root + 'logs/network.json']!);
+  const consoleLog = JSON.stringify(i1.console);
+  const networkLog = JSON.stringify(i1.network);
   expect(consoleLog).toContain('undefinedFn');
   expect(consoleLog).toContain('Login failed with');
   expect(networkLog).toContain('/api/login');
@@ -251,14 +255,14 @@ test('review → circle + pick issues → finish → export zip', async () => {
   expect(networkLog).not.toContain('abc123'); // query values are stripped
 
   // privacy: typed values never leave the page
-  const everything = names.filter((n) => /\.(json|md|html)$/.test(n)).map((n) => strFromU8(zip[n]!)).join('\n');
+  const everything = names.filter((n) => /\.(json|md|pdf)$/.test(n)).map((n) => strFromU8(zip[n]!, true)).join('\n');
   expect(everything).not.toContain('super-secret-pw');
   expect(everything).not.toContain('ada@acme.test');
 
   // trail recorded the click + navigation
-  const sessionJson = JSON.parse(strFromU8(zip[root + 'session.json']!));
-  expect(sessionJson.trail.some((t: { type: string; text?: string }) => t.type === 'click' && t.text === 'Sign in')).toBe(true);
-  expect(sessionJson.trail.some((t: { type: string; url: string }) => t.type === 'nav' && t.url.includes('/dashboard'))).toBe(true);
+  const trail = doc.issues.flatMap((i: { trail: unknown[] }) => i.trail);
+  expect(trail.some((t: { type: string; text?: string }) => t.type === 'click' && t.text === 'Sign in')).toBe(true);
+  expect(doc.session.pages.some((u: string) => u.includes('/dashboard'))).toBe(true);
 
   // the session is in the library as exported
   const lib = await ctx.newPage();

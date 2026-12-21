@@ -3,7 +3,8 @@
  *   pnpm build && STORE_ASSETS=1 pnpm test:e2e store-assets
  */
 import { test, expect, chromium, type BrowserContext, type Page } from '@playwright/test';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -160,7 +161,7 @@ test('generate store screenshots + promo tiles', async () => {
   await review.waitForTimeout(600);
   await review.screenshot({ path: path.join(SHOTS, '5-finish-and-export.png') });
 
-  // ---- what's inside: render the exported report.html
+  // ---- what's inside: real pages of the exported human.pdf (rendered with macOS PDFKit)
   const file = await review.evaluate(async () => {
     for (let i = 0; i < 60; i++) {
       const [d] = await chrome.downloads.search({ orderBy: ['-startTime'], limit: 1 });
@@ -170,20 +171,19 @@ test('generate store screenshots + promo tiles', async () => {
     return null;
   });
   const dir = mkdtempSync(path.join(tmpdir(), 'si-report-'));
-  for (const [name, bytes] of Object.entries(unzipSync(new Uint8Array(readFileSync(file!))))) {
-    const dest = path.join(dir, name);
-    if (name.endsWith('/')) continue;
-    mkdirSync(path.dirname(dest), { recursive: true });
-    writeFileSync(dest, bytes);
+  const pdfBytes = unzipSync(new Uint8Array(readFileSync(file!)))['lumen-homepage-review/human.pdf'];
+  expect(pdfBytes).toBeDefined();
+  writeFileSync(path.join(dir, 'human.pdf'), pdfBytes!);
+  copyFileSync(path.join(dir, 'human.pdf'), path.join(OUT, 'sample-human.pdf'));
+  if (process.platform === 'darwin') {
+    execFileSync('swift', [path.join(import.meta.dirname, 'store/render-pdf.swift'), path.join(dir, 'human.pdf'), dir]);
+    const zp = await ctx.newPage();
+    await zp.setViewportSize({ width: 1280, height: 800 });
+    const pages = `p1=${encodeURIComponent(pathToFileURL(path.join(dir, 'page1.png')).href)}&p2=${encodeURIComponent(pathToFileURL(path.join(dir, 'page2.png')).href)}`;
+    await zp.goto(pathToFileURL(path.join(import.meta.dirname, 'store/zip.html')).href + '#' + pages);
+    await zp.waitForTimeout(800);
+    await zp.screenshot({ path: path.join(SHOTS, '6-ai-ready-zip.png') });
   }
-  const report = path.join(dir, 'lumen-homepage-review', 'report.html');
-  expect(existsSync(report)).toBe(true);
-  const rp = await ctx.newPage();
-  await rp.setViewportSize({ width: 1280, height: 800 });
-  await rp.emulateMedia({ colorScheme: 'light' });
-  await rp.goto(pathToFileURL(report).href);
-  await rp.waitForTimeout(800);
-  await rp.screenshot({ path: path.join(SHOTS, '6-ai-ready-zip.png') });
 
   // ---- promo tiles
   const promo = pathToFileURL(path.join(import.meta.dirname, 'store/promo.html')).href;

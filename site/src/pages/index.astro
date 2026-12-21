@@ -23,15 +23,10 @@ const strip = [
 ] as const;
 
 const tree = [
-  { path: 'README.md', note: 'What this is and how to read it', preview: '# acme.com review\n\n| Site        | acme.com              |\n| Reviewer    | Ada (Design)          |\n| Environment | Chrome 146 · macOS 15 |\n| Issues      | 3 (2 change, 1 bug)   |' },
-  { path: 'PROMPT.md', note: 'Paste into Claude Code / Cursor', preview: 'You are fixing website feedback captured with\nScoutIssues…\n\n1. Read issues.json\n2. For each issue, in priority order:\n   look at assets.annotated, find elements[0].selector,\n   apply what `description` asks for…' },
-  { path: 'issues.json', note: 'Machine-readable, versioned schema', preview: '{\n  "number": 1,\n  "type": "change",\n  "priority": "high",\n  "description": "Make Sign in full width",\n  "elements": [{ "selector": "#signin", "text": "Sign in" }],\n  "page": { "url": "https://acme.com/login", "viewport": {…} },\n  "assets": { "annotated": "issues/001-…/annotated.png" }\n}' },
-  { path: 'issues.md', note: 'Human-readable issue list', preview: '## #1 · Make Sign in full width\n**Type:** Change · **Priority:** High\n> Make the Sign in button full width.\n- Selector: `#signin`\n```html\n<button id="signin">Sign in</button>\n```' },
-  { path: 'report.html', note: 'Open in a browser for a visual overview', preview: '<!-- A self-contained visual report:\n     every issue with screenshots, close-ups,\n     voice notes and clips. -->' },
-  { path: 'session.json', note: 'Pages visited + full click trail', preview: '{\n  "reviewer": "Ada (Design)",\n  "pages": ["/login", "/dashboard"],\n  "trail": [\n    { "type": "click", "text": "Sign in" },\n    { "type": "nav", "url": "/dashboard" }\n  ]\n}' },
-  { path: 'logs/console.json', note: 'Errors & warnings during review', preview: '[{ "level": "uncaught",\n   "message": "TypeError: user is undefined (app.js:41)" }]' },
-  { path: 'logs/network.json', note: 'Failed requests (no bodies)', preview: '[{ "method": "POST", "url": "https://acme.com/api/login?token=…",\n   "status": 500, "durationMs": 182 }]' },
-  { path: 'issues/001-change-sign-in/', note: 'Per-issue media', preview: 'full.jpg        the whole screen\nannotated.png   with circles & notes\ncrop.png        close-up of the marked area\nvoice.webm      voice note (if any)\nclip.webm       recording of the flow (if any)\nframes/         one still per step' },
+  { path: 'human.pdf', note: 'For people: one page per issue', preview: 'acme login review.\n\n#1  Change  High priority\nMake the Sign in button full width\n[ screenshot with the reviewer’s circle ]\n[ close-up ]   <button> “Sign in”\n\n#2  Bug  Critical priority\nLogin spins forever\n0:03  Clicked “Sign in”\n0:05  Went to /dashboard' },
+  { path: 'PROMPT.md', note: 'For AI: paste into Claude Code / Cursor', preview: 'You are fixing website feedback captured with\nScoutIssues…\n\n1. Read issues.json\n2. For each issue, in priority order:\n   look at assets.screenshot, find elements[0].selector,\n   apply what `description` asks for…' },
+  { path: 'issues.json', note: 'Every issue with all technical details', preview: '{\n  "number": 1,\n  "type": "change",\n  "priority": "high",\n  "description": "Make Sign in full width",\n  "elements": [{ "selector": "#signin", "text": "Sign in" }],\n  "page": { "url": "https://acme.com/login", "viewport": {…} },\n  "console": [{ "level": "uncaught", "message": "TypeError…" }],\n  "assets": { "screenshot": "issues/001-…/screenshot.jpg" }\n}' },
+  { path: 'issues/001-change-sign-in/', note: 'Per-issue media', preview: 'screenshot.jpg  with circles & notes\ncrop.png        close-up of the marked area\nvoice.webm      voice note (if any)\nclip.webm       recording of the flow (if any)\nframes/         one still per step' },
 ];
 
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -201,7 +196,7 @@ const mark = '<svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"
       <section id="zip" class="section">
         <div class="wrap">
           <h2 class="display"><span class="d-lg">Inside the <em>zip.</em></span></h2>
-          <p class="sub">Built for AI agents first, and still readable by humans. Click a file.</p>
+          <p class="sub">Three files: a PDF for people, a prompt and the data for AI. Click a file.</p>
           <div class="zip">
             <ul class="tree" role="tablist">
               {tree.map((f, i) => (

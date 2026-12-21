@@ -1,23 +1,23 @@
 import { strToU8, zipSync, type Zippable } from 'fflate';
-import { SCHEMA_VERSION, type ConsoleEntry, type Issue, type NetworkEntry, type Session, type TrailEntry } from '../core/types';
+import { SCHEMA_VERSION, type Issue, type Session } from '../core/types';
 import { pad, slugify, truncate } from '../core/util';
-import { issuesSchema } from './schema';
-import { issuesMarkdown, promptMarkdown, readmeMarkdown, reportHtml } from './templates';
+import { humanPdf, type PdfImages } from './human';
+import { jpegInfo, type PdfImage } from './pdf';
+import { promptMarkdown } from './templates';
 
 export interface ExportInput {
   session: Session;
   issues: Issue[];
-  console: ConsoleEntry[];
-  network: NetworkEntry[];
-  trail: TrailEntry[];
   /** Resolve a stored blob id to bytes + mime. */
   getBlob: (id: string) => Promise<{ bytes: Uint8Array; mime: string } | undefined>;
+  /** Turn an image into a (downscaled) JPEG for human.pdf. Defaults to passing JPEGs through as-is. */
+  pdfImage?: (bytes: Uint8Array, mime: string, maxWidth: number) => Promise<PdfImage | undefined>;
   generatorVersion: string;
 }
 
 export interface ExportedAssets {
-  full?: string;
-  annotated?: string;
+  /** The screen with the reviewer's marks (or the plain screen when nothing was drawn). */
+  screenshot?: string;
   crop?: string;
   voice?: string;
   clip?: string;
@@ -84,6 +84,7 @@ export async function buildExportFiles(input: ExportInput): Promise<{ files: Rec
   const { session, issues } = input;
   const files: Record<string, Uint8Array> = {};
   const exported: ExportedIssue[] = [];
+  const mimes = new Map<string, string>();
 
   for (const issue of issues) {
     const folder = issueFolder(issue);
@@ -94,10 +95,10 @@ export async function buildExportFiles(input: ExportInput): Promise<{ files: Rec
       if (!b) return undefined;
       const path = `${folder}/${base}.${extFor(b.mime)}`;
       files[path] = b.bytes;
+      mimes.set(path, b.mime);
       return path;
     };
-    assets.full = await put(issue.assets.full, 'full');
-    assets.annotated = await put(issue.assets.annotated, 'annotated');
+    assets.screenshot = await put(issue.assets.annotated ?? issue.assets.full, 'screenshot');
     assets.crop = await put(issue.assets.crop, 'crop');
     if (issue.descriptionSource !== 'typed') assets.voice = await put(issue.assets.voice, 'voice');
     if (issue.clip) {
@@ -138,20 +139,34 @@ export async function buildExportFiles(input: ExportInput): Promise<{ files: Rec
     issues: exported,
   };
 
-  const json = (v: unknown) => strToU8(JSON.stringify(v, null, 2));
-  files['README.md'] = strToU8(readmeMarkdown(doc));
+  // images for human.pdf
+  const toPdf = input.pdfImage ?? passThroughJpeg;
+  const images: PdfImages = new Map();
+  const want = (path: string | undefined, maxWidth: number) => (path ? [[path, maxWidth] as const] : []);
+  for (const i of exported) {
+    for (const [path, maxWidth] of [...want(i.assets.screenshot, 1600), ...want(i.assets.crop, 1200), ...(i.assets.frames ?? []).slice(0, 4).flatMap((f) => want(f, 640))]) {
+      try {
+        const img = await toPdf(files[path]!, mimes.get(path)!, maxWidth);
+        if (img) images.set(path, img);
+      } catch {
+        // an unreadable image is left out of the PDF; it is still in the zip
+      }
+    }
+  }
+
+  files['human.pdf'] = humanPdf(doc, images);
   files['PROMPT.md'] = strToU8(promptMarkdown(doc));
-  files['issues.md'] = strToU8(issuesMarkdown(doc));
-  files['issues.json'] = json(doc);
-  files['report.html'] = strToU8(reportHtml(doc));
-  files['session.json'] = json({ ...doc.session, trail: input.trail });
-  files['logs/console.json'] = json(input.console);
-  files['logs/network.json'] = json(input.network);
-  files['schema/issues.schema.json'] = json(issuesSchema);
+  files['issues.json'] = strToU8(JSON.stringify(doc, null, 2));
   return { files, doc };
 }
 
-const STORED = /\.(png|jpe?g|webp|webm|mp4|ogg|m4a|mp3)$/i;
+async function passThroughJpeg(bytes: Uint8Array, mime: string): Promise<PdfImage | undefined> {
+  if (!/jpe?g/i.test(mime)) return undefined;
+  const info = jpegInfo(bytes);
+  return info ? { bytes, ...info } : undefined;
+}
+
+const STORED = /\.(png|jpe?g|webp|webm|mp4|ogg|m4a|mp3|pdf)$/i;
 
 export function zipFiles(files: Record<string, Uint8Array>, root: string): Uint8Array {
   const tree: Zippable = {};

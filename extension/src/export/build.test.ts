@@ -81,8 +81,11 @@ const base = (n: number, patch: Partial<Issue>): Issue => ({
   ...patch,
 });
 
+/** A real 4×3 JPEG so human.pdf gets an image. */
+const JPEG = Uint8Array.from(atob('/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAABKADAAQAAAABAAAAAwAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAAwAEAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAAgICAgICAwICAwUDAwMFBgUFBQUGCAYGBgYGCAoICAgICAgKCgoKCgoKCgwMDAwMDA4ODg4ODw8PDw8PDw8PD//bAEMBAgICBAQEBwQEBxALCQsQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEP/dAAQAAf/aAAwDAQACEQMRAD8A8rooor+Yz/WA/9k='), (c) => c.charCodeAt(0));
+
 const blobs: Record<string, { bytes: Uint8Array; mime: string }> = {
-  b_full: { bytes: new Uint8Array([1, 2, 3]), mime: 'image/jpeg' },
+  b_full: { bytes: JPEG, mime: 'image/jpeg' },
   b_ann: { bytes: new Uint8Array([4]), mime: 'image/png' },
   b_crop: { bytes: new Uint8Array([5]), mime: 'image/png' },
   b_voice: { bytes: new Uint8Array([6]), mime: 'audio/webm;codecs=opus' },
@@ -117,23 +120,19 @@ describe('zip export', () => {
     const { files, doc } = await buildExportFiles({
       session,
       issues,
-      console: [],
-      network: [],
-      trail: [],
       generatorVersion: '0.1.0',
       getBlob: async (id) => blobs[id],
     });
 
-    for (const f of ['README.md', 'PROMPT.md', 'issues.md', 'issues.json', 'report.html', 'session.json', 'logs/console.json', 'logs/network.json', 'schema/issues.schema.json']) {
-      expect(files[f], f).toBeDefined();
-    }
+    // only the essentials: people get the PDF, AI gets PROMPT.md + issues.json
+    const top = Object.keys(files).filter((f) => !f.startsWith('issues/'));
+    expect(top.sort()).toEqual(['PROMPT.md', 'human.pdf', 'issues.json']);
+
     const i1 = doc.issues[0]!;
-    expect(i1.assets).toEqual({
-      full: `${i1.folder}/full.jpg`,
-      annotated: `${i1.folder}/annotated.png`,
-      crop: `${i1.folder}/crop.png`,
-    });
+    // the marked-up screenshot wins over the plain one; no duplicates
+    expect(i1.assets).toEqual({ screenshot: `${i1.folder}/screenshot.png`, crop: `${i1.folder}/crop.png` });
     const i2 = doc.issues[1]!;
+    expect(i2.assets.screenshot).toBe(`${i2.folder}/screenshot.jpg`);
     expect(i2.assets.voice).toBe(`${i2.folder}/voice.webm`);
     expect(i2.assets.clip).toBe(`${i2.folder}/clip.webm`);
     expect(i2.assets.frames).toEqual([`${i2.folder}/frames/0001.jpg`]);
@@ -143,19 +142,26 @@ describe('zip export', () => {
     expect(doc.issues[2]!.assets.voice).toBeUndefined();
 
     const json = JSON.parse(strFromU8(files['issues.json']!));
-    expect(json.schemaVersion).toBe(1);
+    expect(json.schemaVersion).toBe(2);
     expect(json.issues).toHaveLength(3);
     expect(json.issues[0]).not.toHaveProperty('sessionId');
     expect(json.issues[0]).not.toHaveProperty('thumb');
+    expect(json.issues[0].elements[0].selector).toBe('form.login > button');
+    expect(json.issues[0].console[0].message).toBe('TypeError: x is undefined');
 
-    const md = strFromU8(files['issues.md']!);
-    expect(md).toContain('## #1 · Make the Sign in button full width');
-    expect(md).toContain('form.login > button');
-    expect(md).toContain('TypeError: x is undefined');
-    expect(strFromU8(files['PROMPT.md']!)).toContain('issues.json');
+    const prompt = strFromU8(files['PROMPT.md']!);
+    expect(prompt).toContain('issues.json');
+    expect(prompt).toContain('human.pdf');
+
+    const pdf = strFromU8(files['human.pdf']!, true);
+    expect(pdf.startsWith('%PDF-1.4')).toBe(true);
+    expect(pdf.trimEnd().endsWith('%%EOF')).toBe(true);
+    expect(pdf).toContain('/Count 4'); // cover + one page per issue
+    expect(pdf).toContain('/Subtype /Image /Width 4 /Height 3'); // the JPEG screenshot is embedded
+    expect(pdf).toContain('/URI (https://acme.test/login)');
 
     // every referenced asset exists in the bundle
-    for (const i of doc.issues) for (const p of [i.assets.full, i.assets.annotated, i.assets.crop, i.assets.voice, i.assets.clip, ...(i.assets.frames ?? [])].filter(Boolean)) expect(files[p!], p).toBeDefined();
+    for (const i of doc.issues) for (const p of [i.assets.screenshot, i.assets.crop, i.assets.voice, i.assets.clip, ...(i.assets.frames ?? [])].filter(Boolean)) expect(files[p!], p).toBeDefined();
 
     const zipped = unzipSync(zipFiles(files, 'acme-review'));
     expect(Object.keys(zipped)).toContain('acme-review/issues.json');

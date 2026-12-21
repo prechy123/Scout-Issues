@@ -30,17 +30,11 @@ There's no account and no server. Everything stays on the reviewer's machine unt
 
 ```
 acme-login-review.zip
-├── README.md              what this is, how to read it
-├── PROMPT.md              paste into Claude Code / Cursor / any coding agent
-├── report.html            visual overview: open in a browser
-├── issues.md              every issue, human-readable
-├── issues.json            every issue, machine-readable (schema/issues.schema.json)
-├── session.json           reviewer, environment, pages visited, full click trail
-├── logs/console.json      console errors & warnings during the review
-├── logs/network.json      failed requests (method, URL, status; no bodies, no query values)
+├── human.pdf              for people: every issue on its own page, with screenshots
+├── PROMPT.md              for AI: paste into Claude Code / Cursor / any coding agent
+├── issues.json            every issue with all technical details
 └── issues/001-change-make-sign-in-full-width/
-    ├── full.jpg           the whole visible screen
-    ├── annotated.png      the same, with the reviewer's marks
+    ├── screenshot.jpg     the screen with the reviewer's circles, arrows and notes
     ├── crop.png           close-up of the marked area
     ├── voice.webm         voice note (only when it's the source of truth)
     ├── clip.webm          screen recording (if recorded)
@@ -114,7 +108,7 @@ extension/            WXT + Preact + TypeScript
   src/capture         element info, environment, masking, image compositing
   src/annotate        drawing geometry
   src/voice           voice recorder + the transcript rule
-  src/export          zip builder, README/PROMPT/report templates, JSON schema
+  src/export          zip builder, PROMPT.md template, human.pdf writer
 site/                 Astro landing page (GitHub Pages)
 packages/brand/       shared design tokens
 ```

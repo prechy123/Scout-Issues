@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: 'Archivo'; src: url('../../../site/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
+      @font-face { font-family: 'Geist'; src: url('../../../site/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('../../../site/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1280px; height: 800px; overflow: hidden; }
+      body { background: #0b0b0a; color: #f6f5f1; font-family: 'Geist', sans-serif; position: relative; }
+      .glow { position: absolute; right: -10%; bottom: -40%; width: 70%; height: 120%; background: radial-gradient(closest-side, rgba(230, 57, 38, 0.35), transparent); }
+      h1 { position: absolute; left: 64px; top: 64px; font-family: 'Archivo'; font-weight: 900; font-stretch: 125%; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.035em; font-size: 40px; }
+      h1 em { font-style: normal; color: #e63926; }
+      .sub { position: absolute; left: 64px; top: 170px; width: 470px; font-size: 19px; line-height: 1.45; color: rgba(246, 245, 241, 0.7); }
+      .tree { position: absolute; left: 64px; top: 280px; width: 470px; background: #161615; border: 1px solid rgba(246, 245, 241, 0.12); border-radius: 16px; padding: 18px 20px; font-family: 'JetBrains Mono', monospace; font-size: 15px; }
+      .tree .root { color: rgba(246, 245, 241, 0.55); margin-bottom: 10px; }
+      .row { display: flex; align-items: baseline; gap: 12px; padding: 9px 10px; border-radius: 10px; }
+      .row b { font-weight: 600; min-width: 150px; }
+      .row span { font-family: 'Geist'; font-size: 14px; color: rgba(246, 245, 241, 0.6); }
+      .row.hot { background: rgba(230, 57, 38, 0.16); }
+      .row.hot b { color: #ff6a55; }
+      .page { position: absolute; width: 350px; background: #fff; border-radius: 4px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); }
+      .page img { width: 100%; display: block; border-radius: 4px; }
+      .p1 { left: 645px; top: 80px; transform: rotate(-4deg); }
+      .p2 { left: 880px; top: 130px; transform: rotate(3deg); }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <h1>One PDF for people.<br /><em>One prompt for AI.</em></h1>
+    <p class="sub">Every review exports one tidy zip. Forward the PDF, or hand the folder to Claude Code or Cursor.</p>
+    <div class="tree">
+      <div class="root">lumen-homepage-review/</div>
+      <div class="row hot"><b>human.pdf</b><span>every issue, one page each</span></div>
+      <div class="row"><b>PROMPT.md</b><span>paste into your AI agent</span></div>
+      <div class="row"><b>issues.json</b><span>all the technical details</span></div>
+      <div class="row"><b>issues/</b><span>screenshots, voice, clips</span></div>
+    </div>
+    <div class="page p1"><img id="p1" alt="" /></div>
+    <div class="page p2"><img id="p2" alt="" /></div>
+    <script>
+      const q = new URLSearchParams(location.hash.slice(1));
+      document.getElementById('p1').src = q.get('p1');
+      document.getElementById('p2').src = q.get('p2');
+    </script>
+  </body>
+</html>
