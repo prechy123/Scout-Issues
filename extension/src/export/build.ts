@@ -124,7 +124,7 @@ export async function buildExportFiles(input: ExportInput): Promise<{ files: Rec
 
   const doc: ExportDoc = {
     schemaVersion: SCHEMA_VERSION,
-    generator: { name: 'ScoutIssues', version: input.generatorVersion, url: 'https://github.com/prechy123/Scout-Issues' },
+    generator: { name: 'ScoutIssues', version: input.generatorVersion, url: 'https://github.com/prechy123/ScoutIssues' },
     session: {
       name: session.name,
       reviewer: session.reviewer,

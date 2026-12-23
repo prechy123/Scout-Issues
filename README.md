@@ -7,15 +7,15 @@
 Website review feedback your developer, or their AI, can act on immediately.</p>
 
 <p align="center">
-  <a href="https://prechy123.github.io/Scout-Issues/">Website</a> ·
-  <a href="https://github.com/prechy123/Scout-Issues/releases/latest">Download</a> ·
+  <a href="https://prechy123.github.io/ScoutIssues/">Website</a> ·
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/scoutissues/">Get it for Firefox</a> ·
   <a href="#the-zip">The zip format</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 ---
 
-ScoutIssues is a free, open-source browser extension for **Chrome and Firefox**. A reviewer opens any website, clicks the extension, and a dock appears on the right edge of the page. From there they can:
+ScoutIssues is a free, open-source browser extension. It's [live on Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/scoutissues/); the Chrome Web Store listing is coming soon. A reviewer opens any website, clicks the extension, and a dock appears on the right edge of the page. From there they can:
 
 - **Circle, box, arrow or label** anything on a frozen screenshot, or **click-to-pick** an exact element.
 - **Explain** each issue by typing or **talking**. Voice turns into text as they speak.
@@ -62,10 +62,8 @@ claude "Fix everything in ./acme-login-review, follow PROMPT.md"
 
 | | |
 |---|---|
-| **Chrome / Edge / Brave / Arc** | Download `scoutissues-*-chrome.zip` from [Releases](https://github.com/prechy123/Scout-Issues/releases/latest), unzip it, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked**. |
-| **Firefox 140+** | Download `scoutissues-*-firefox.zip`, open `about:debugging#/runtime/this-firefox`, then **Load Temporary Add-on…** and pick the zip. |
-
-Store listings are coming.
+| **Firefox 140+** | Install from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/scoutissues/). |
+| **Chrome / Edge / Brave / Arc** | Chrome Web Store listing coming soon. For now, download `scoutissues-*-chrome.zip` from [Releases](https://github.com/prechy123/ScoutIssues/releases/latest), unzip it, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked**. |
 
 ## Privacy
 

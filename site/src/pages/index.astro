@@ -7,11 +7,11 @@ import '../styles/site.css';
 import IssueCard from '../components/IssueCard.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const repo = 'https://github.com/prechy123/Scout-Issues';
+const repo = 'https://github.com/prechy123/ScoutIssues';
 const releases = `${repo}/releases/latest`;
-// Store links go live after the first store submission; until then they point at GitHub Releases.
+const firefoxUrl = 'https://addons.mozilla.org/en-US/firefox/addon/scoutissues/';
+// Chrome Web Store listing is pending; until then Chrome users install from GitHub Releases.
 const chromeUrl = releases;
-const firefoxUrl = releases;
 
 const strip = [
   { n: 1, type: 'Change', title: 'Make this full width', kind: 'button', tilt: -3 },
@@ -41,7 +41,7 @@ const mark = '<svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"
     <title>ScoutIssues: every issue, circled, in one zip.</title>
     <meta name="description" content="A free, open-source browser extension for website reviews. Circle issues, explain them by voice or text, record flows, and export one AI-ready zip." />
     <meta property="og:title" content="ScoutIssues: every issue, circled, in one zip." />
-    <meta property="og:description" content="Website feedback your developer (or their AI) can act on. Free & open source for Chrome and Firefox." />
+    <meta property="og:description" content="Website feedback your developer (or their AI) can act on. Free & open source. Live on Firefox, Chrome coming soon." />
     <meta property="og:image" content={`${base}icon-128.png`} />
     <meta name="theme-color" content="#0b0b0a" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
@@ -68,7 +68,7 @@ const mark = '<svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"
       <section class="hero">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="tag"><span class="live"></span> Free &amp; open source · Chrome + Firefox</p>
+            <p class="tag"><span class="live"></span> Free &amp; open source · Live on Firefox</p>
             <h1 class="display">
               <span class="d-sm">Every issue.</span>
               <span class="d-xl hero-xl"><span class="circled">Circled<svg class="pen" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M206 14C130-2 22 10 10 58c-11 44 70 58 150 54 80-4 140-22 130-60C282 20 220 8 150 12" /></svg></span><em>.</em></span>
@@ -76,8 +76,8 @@ const mark = '<svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"
             </h1>
             <p class="lead">Designers circle what's wrong and <b>say</b> what they want. You get one zip your AI can fix from. Go on, find a bug.</p>
             <div class="cta">
-              <a class="pill pill-light pill-lg" href={chromeUrl}>Add to Chrome <Fragment set:html={arrow} /></a>
-              <a class="pill pill-ghost pill-lg" href={firefoxUrl}>Add to Firefox</a>
+              <a class="pill pill-light pill-lg" href={firefoxUrl}>Add to Firefox <Fragment set:html={arrow} /></a>
+              <a class="pill pill-ghost pill-lg" href="#install">Chrome: coming soon</a>
             </div>
           </div>
 
@@ -262,14 +262,13 @@ const mark = '<svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"
         <div class="wrap">
           <h2 class="display"><span class="d-lg">Install<em>.</em></span></h2>
           <div class="install-grid">
-            <a class="store hot" href={chromeUrl}><b>Chrome, Edge, Brave, Arc</b><span>Add to Chrome <Fragment set:html={arrow} /></span></a>
-            <a class="store" href={firefoxUrl}><b>Firefox 140+</b><span>Add to Firefox <Fragment set:html={arrow} /></span></a>
+            <a class="store hot" href={firefoxUrl}><b>Firefox 140+</b><span>Add to Firefox <Fragment set:html={arrow} /></span></a>
+            <a class="store" href={chromeUrl}><b>Chrome, Edge, Brave, Arc</b><span>Store listing coming soon. Install manually from Releases <Fragment set:html={arrow} /></span></a>
             <div class="store manual">
               <b>Manual install</b>
               <ol>
-                <li>Download the latest zip from <a href={releases}>Releases</a></li>
-                <li>Chrome: <span class="mono">chrome://extensions</span> → Developer mode → Load unpacked</li>
-                <li>Firefox: <span class="mono">about:debugging</span> → This Firefox → Load Temporary Add-on</li>
+                <li>Download the latest Chrome zip from <a href={releases}>Releases</a> and unzip it</li>
+                <li>Open <span class="mono">chrome://extensions</span> → Developer mode → Load unpacked</li>
               </ol>
             </div>
           </div>
@@ -285,8 +284,8 @@ const mark = '<svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"
           <p class="muted">Free forever. Open source. Built for people who'd rather circle than type.</p>
           <div class="cta">
             <a class="pill pill-light" href={repo}>Star on GitHub <Fragment set:html={arrow} /></a>
-            <a class="pill pill-ghost" href={chromeUrl}>Chrome</a>
             <a class="pill pill-ghost" href={firefoxUrl}>Firefox</a>
+            <a class="pill pill-ghost" href={chromeUrl}>Chrome (manual)</a>
           </div>
         </div>
         <div class="foot-links">

@@ -16,10 +16,10 @@ Everything here is ready to paste into the Chrome Web Store and Firefox Add-ons 
 
 ## Links
 
-- Homepage: https://prechy123.github.io/Scout-Issues/
-- Support: https://github.com/prechy123/Scout-Issues/issues
-- Privacy policy: https://github.com/prechy123/Scout-Issues/blob/main/PRIVACY.md
-- Source code: https://github.com/prechy123/Scout-Issues
+- Homepage: https://prechy123.github.io/ScoutIssues/
+- Support: https://github.com/prechy123/ScoutIssues/issues
+- Privacy policy: https://github.com/prechy123/ScoutIssues/blob/main/PRIVACY.md
+- Source code: https://github.com/prechy123/ScoutIssues
 
 ---
 
@@ -52,7 +52,7 @@ PRIVATE BY DEFAULT
 • No account, no server, no analytics. Everything stays on your device until you send the zip.
 • Text fields are blurred in screenshots and recordings. Typed values are never recorded.
 • Network logs keep only failed requests, with query values removed.
-• Free and open source (MIT): https://github.com/prechy123/Scout-Issues
+• Free and open source (MIT): https://github.com/prechy123/ScoutIssues
 
 Shortcuts: Alt+Shift+M circle an issue · Alt+Shift+P pick an element · Alt+Shift+R record a clip
 
@@ -91,7 +91,7 @@ ScoutIssues lets a user review a website: mark issues on the page, describe them
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL:** https://github.com/prechy123/Scout-Issues/blob/main/PRIVACY.md
+**Privacy policy URL:** https://github.com/prechy123/ScoutIssues/blob/main/PRIVACY.md
 
 ---
 
@@ -115,4 +115,4 @@ Notes:
 - data_collection_permissions: none.
 
 ## Firefox: Privacy policy (paste as text)
-ScoutIssues collects no data. It has no servers, accounts, analytics or telemetry, and makes no network requests of its own. Screenshots, annotations, voice notes, recordings, page details, console errors, failed requests (URL with query values removed, no bodies or headers) and a click trail (never typed values) are stored only in your browser's local extension storage while you review a site, until you delete them. Data leaves your device only when you export a zip and send it to someone yourself. Firefox does not offer built-in speech-to-text, so voice notes are saved as audio only. Full policy: https://github.com/prechy123/Scout-Issues/blob/main/PRIVACY.md
+ScoutIssues collects no data. It has no servers, accounts, analytics or telemetry, and makes no network requests of its own. Screenshots, annotations, voice notes, recordings, page details, console errors, failed requests (URL with query values removed, no bodies or headers) and a click trail (never typed values) are stored only in your browser's local extension storage while you review a site, until you delete them. Data leaves your device only when you export a zip and send it to someone yourself. Firefox does not offer built-in speech-to-text, so voice notes are saved as audio only. Full policy: https://github.com/prechy123/ScoutIssues/blob/main/PRIVACY.md
